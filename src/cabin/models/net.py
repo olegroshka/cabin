@@ -240,6 +240,8 @@ class _Attention(nn.Module):
         self.encoder = nn.TransformerEncoder(layer, layers, enable_nested_tensor=False)
 
     def forward(self, x: Tensor, z: Tensor, batch: Batch) -> Tensor:
+        if batch.index.shape[0] == 0:  # a batch of single lines only
+            return x.new_zeros(x.shape[0], self.d_out)
         e, mask = _pad(self.inp(x), batch.index)
         with sdpa_kernel(SDPBackend.MATH):  # the fused kernels' backward is non-deterministic
             out = self.encoder(e, src_key_padding_mask=~mask)

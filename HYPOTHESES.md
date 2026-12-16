@@ -88,3 +88,10 @@ Reported, without a threshold, for the two observability settings.
    before it was. Every neural model now trains for up to 300 epochs with patience 60
    (previously 150 and 20). A scalar multiplicative gate in place of FiLM was tried and did
    not help, and was not adopted. The hypotheses are unchanged.
+
+## Fixes after the freeze
+
+1. **Empty basket batches** (2026-12-16). In the first confirmatory world (W0, seed 1) a
+   training batch held only single lines, and the Set Transformer crashed on it. It now
+   returns zero basket features for such a batch, as the other operators already did. No
+   setting changed, and no finished run is affected: only `settransformer` reaches this code.

@@ -89,6 +89,20 @@ def test_baskets_do_not_leak_into_each_other(frame, basket):
 
 
 @pytest.mark.parametrize("basket", OPERATORS)
+def test_a_batch_of_single_lines_only(make_world, basket):
+    world = make_world("W5")
+    test = world.trades[world.trades["split"] == "test"]
+    singles = test[test["basket"] < 0].head(30)
+    model = _untrained(world, basket)
+    np.testing.assert_allclose(
+        model.predict(singles), model.predict(probes.as_singletons(singles)), atol=1e-6
+    )
+    model.model.train()  # and in training mode, through the backward pass
+    batch, _ = next(Lines(model.features, singles, "cpu").batches(1000))
+    model.model(batch).sum().backward()
+
+
+@pytest.mark.parametrize("basket", OPERATORS)
 def test_a_one_line_basket_is_a_single_line_trade(frame, basket):
     world, lines = frame
     model = _untrained(world, basket, context="film")
