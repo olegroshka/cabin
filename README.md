@@ -53,18 +53,6 @@ uv run cabin summary runs/main       # every model on every world, mean +/- sd o
 uv run cabin verdicts runs           # the hypotheses in HYPOTHESES.md, condition by condition
 ```
 
-## Build the paper
-
-The figures, tables and every number quoted in the text are generated from `runs/`;
-the LaTeX source in `paper/` reads them, so nothing is typed by hand. Building needs a TeX
-distribution with `latexmk` and the XCharter fonts.
-
-```bash
-uv sync --extra cu128 --group paper
-uv run python paper/make_figures.py --runs runs   # figures/, tables/, numbers.tex
-cd paper && latexmk -pdf main.tex
-```
-
 ## The world ladder
 
 Each world adds one ingredient. For a given seed all worlds share the same bonds, market
@@ -144,7 +132,6 @@ src/cabin/models/  cabin (CABIN), jepa (bond embedding), baselines (neural), tab
 src/cabin/         data (observed world, features), graph (relation graphs, spectral
                    encodings), evaluate, experiment, verdicts (hypothesis checks), cli
 tests/             invariants of the simulator, probes, relations, metrics and models
-paper/             LaTeX source, figure script, generated figures, tables and numbers
 ```
 
 ## License
