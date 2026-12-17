@@ -18,10 +18,10 @@ import pandas as pd
 
 from cabin import __version__
 from cabin.data import ObservedWorld
-from cabin.embed import JepaConfig, learn_embedding, principal_components
 from cabin.evaluate import concept_recovery, evaluate
 from cabin.graph import build_graph
 from cabin.models import make_model
+from cabin.models.jepa import JepaConfig, learn_embedding, principal_components
 from cabin.plant import generate, get_world, small, with_overrides
 
 # (label, path into metrics.json) for the summary table

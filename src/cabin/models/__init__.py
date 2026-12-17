@@ -74,8 +74,8 @@ def make_model(name: str, world: World, seed: int = 0, device: str | None = None
         kind, basket = TABULAR_MODELS[name]
         return TabularPredictor(name, kind, basket, seed)
     if name in NET_MODELS:
+        from cabin.models.cabin import NetConfig
         from cabin.models.fit import NetPredictor, TrainConfig
-        from cabin.models.net import NetConfig
 
         train = TrainConfig(seed=seed)
         if device is not None:

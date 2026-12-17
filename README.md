@@ -86,6 +86,12 @@ distractors, under uninformative names.
 
 ## Models
 
+CABIN is in [`src/cabin/models/cabin.py`](src/cabin/models/cabin.py): the cost network and
+its similarity-shares layer. Its label-free bond embedding is in
+[`src/cabin/models/jepa.py`](src/cabin/models/jepa.py), and the neural baselines (Deep Sets,
+Set Transformer, message passing) are in
+[`src/cabin/models/baselines.py`](src/cabin/models/baselines.py).
+
 Every neural model predicts `base(line, market) + in_basket * composition(line, basket,
 market)`, so a line traded alone has no composition effect by construction, and models
 differ only in how a line sees its basket.
@@ -109,7 +115,7 @@ basket minus its prediction for the line traded alone; the probes compare it wit
 planted effect.
 
 Relations enter through a separate, dropped-out branch of each bond's representation. The
-JEPA embedding (`src/cabin/embed.py`) is learned without costs or labels: a linear encoder
+JEPA embedding is learned without costs or labels: a linear encoder
 sees a bond's co-trade profile over a random half of the training baskets and its returns
 over a random half of the days, and a predictor maps it to the embedding of the other half;
 SIGReg keeps the embeddings from collapsing. `cabin embeddings W3 --out runs/emb` reports how
@@ -133,9 +139,10 @@ much of the latent cluster each bond encoding recovers.
 ```
 src/cabin/plant/   PLANT: config, worlds, universe, market, flow, effects, cost, world,
                    relations, features, probes, metrics, card, cli
-src/cabin/         data (observed world, features), embed (JEPA bond embeddings),
-                   graph (relation graphs), models/ (net, fit, tabular), evaluate,
-                   experiment, verdicts (hypothesis checks), cli
+src/cabin/models/  cabin (CABIN), jepa (bond embedding), baselines (neural), tabular
+                   (linear, boosted trees), layers, fit (training), the model ladder
+src/cabin/         data (observed world, features), graph (relation graphs, spectral
+                   encodings), evaluate, experiment, verdicts (hypothesis checks), cli
 tests/             invariants of the simulator, probes, relations, metrics and models
 paper/             LaTeX source, figure script, generated figures, tables and numbers
 ```

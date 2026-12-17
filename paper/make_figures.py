@@ -27,10 +27,10 @@ import numpy as np
 import pandas as pd
 
 from cabin.data import Featurizer, ObservedWorld
-from cabin.embed import JepaConfig, learn_embedding, principal_components
 from cabin.evaluate import concept_recovery
 from cabin.experiment import collect, run_dir
 from cabin.graph import build_graph
+from cabin.models.jepa import JepaConfig, learn_embedding, principal_components
 from cabin.plant import generate, get_world
 from cabin.plant.card import card
 from cabin.plant.metrics import effect_metrics
@@ -105,6 +105,12 @@ def style() -> None:
             "savefig.pad_inches": 0.02,
         }
     )
+
+
+def save(fig: plt.Figure, path: Path, **kwargs: object) -> None:
+    """Save without a creation date, which would change the file on every build."""
+    fig.savefig(path, metadata={"CreationDate": None}, **kwargs)
+    plt.close(fig)
 
 
 # ---------------------------------------------------------------- data
@@ -216,8 +222,7 @@ def fig_overview(runs_df: pd.DataFrame, out: Path) -> None:
             ax.set_xticks([0.2, 0.4, 0.6, 0.8, 1.0])
             ax.set_xlabel(r"within-basket correlation")
     fig.tight_layout(w_pad=0.8, h_pad=1.0)
-    fig.savefig(out / "overview.pdf")
-    plt.close(fig)
+    save(fig, out / "overview.pdf")
 
 
 def fig_interaction(runs: Path, out: Path) -> dict[str, float]:
@@ -238,8 +243,7 @@ def fig_interaction(runs: Path, out: Path) -> dict[str, float]:
     axes[0].set_ylabel("estimated (bps)")
     axes[1].set_xlabel("planted composition effect of a line, net of its basket mean (bps)")
     fig.tight_layout(w_pad=1.2)
-    fig.savefig(out / "interaction.pdf")
-    plt.close(fig)
+    save(fig, out / "interaction.pdf")
     return rs
 
 
@@ -303,8 +307,7 @@ def fig_embeddings(scores: pd.DataFrame, attributes: np.ndarray, device: str, ou
         for side in ("left", "bottom"):
             ax.spines[side].set_visible(False)
     fig.tight_layout(w_pad=0.6)
-    fig.savefig(out / "embeddings.pdf", dpi=400)
-    plt.close(fig)
+    save(fig, out / "embeddings.pdf", dpi=400)
 
 
 def fig_fusion(scores: pd.DataFrame, out: Path) -> None:
@@ -324,8 +327,7 @@ def fig_fusion(scores: pd.DataFrame, out: Path) -> None:
     axes[0].text(chance + 0.02, 0, "chance", color=INK_2, fontsize=6.5, va="center")
     axes[1].set_xlabel("cluster purity: share of a bond's 10 nearest neighbours in its cluster")
     fig.tight_layout(w_pad=0.8)
-    fig.savefig(out / "fusion.pdf")
-    plt.close(fig)
+    save(fig, out / "fusion.pdf")
 
 
 def fig_twin(runs: Path, out: Path) -> None:
@@ -350,8 +352,7 @@ def fig_twin(runs: Path, out: Path) -> None:
     axes[0].set_ylabel("estimated (bps)")
     axes[1].set_xlabel("planted change in a line's cost when twins replace bonds (bps)")
     fig.tight_layout(w_pad=1.2)
-    fig.savefig(out / "twin.pdf")
-    plt.close(fig)
+    save(fig, out / "twin.pdf")
 
 
 def fig_sweeps(runs: Path, out: Path) -> None:
@@ -379,8 +380,7 @@ def fig_sweeps(runs: Path, out: Path) -> None:
     axes[0].set_ylabel("composition effect of the line (bps)")
     axes[0].legend(frameon=False, loc="upper left", fontsize=7, handlelength=2.2)
     fig.tight_layout(w_pad=1.5)
-    fig.savefig(out / "sweeps.pdf")
-    plt.close(fig)
+    save(fig, out / "sweeps.pdf")
 
 
 def fig_stress(runs_df: pd.DataFrame, ceilings: np.ndarray, out: Path) -> None:
@@ -398,8 +398,7 @@ def fig_stress(runs_df: pd.DataFrame, ceilings: np.ndarray, out: Path) -> None:
     ax.set_xlim(1.2, 2.4)
     ax.set_xlabel("stress / calm composition effect")
     fig.tight_layout()
-    fig.savefig(out / "stress.pdf")
-    plt.close(fig)
+    save(fig, out / "stress.pdf")
 
 
 # ---------------------------------------------------------------- tables and numbers

@@ -8,8 +8,9 @@ from cabin.evaluate import evaluate
 from cabin.experiment import run, summarize
 from cabin.graph import build_graph
 from cabin.models import NET_MODELS, Oracle, make_model
+from cabin.models.cabin import NetConfig, SimilarityShares
 from cabin.models.fit import Lines, NetPredictor, TrainConfig
-from cabin.models.net import Batch, NetConfig, _Interaction
+from cabin.models.layers import Batch
 from cabin.plant import probes
 
 OPERATORS = ["none", "pool", "attention", "interaction"]
@@ -31,7 +32,7 @@ def frame(make_world):
 def test_similarity_shares_match_their_definition():
     torch.manual_seed(0)
     heads, dim = 3, 4
-    op = _Interaction(hidden=8, heads=heads, dim=dim, leave_one_out=True, risk_weighted=True)
+    op = SimilarityShares(hidden=8, heads=heads, dim=dim, leave_one_out=True, risk_weighted=True)
     z = torch.randn(7, 8)
     side = torch.tensor([1.0, -1, 1, 1, -1, 1, 1])
     weight = torch.tensor([1.0, 2, 3, 4, 5, 6, 7])

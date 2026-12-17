@@ -20,6 +20,11 @@ any model was trained on a full-size world.
   swap; `amplification` is the estimated stress/calm effect ratio (truth: 2.0).
 * `cabin verdicts runs` checks every condition below, with the amendments applied, on the
   confirmatory outputs (`src/cabin/verdicts.py`).
+* After the confirmatory run the model code was reorganised without changing what it
+  computes: `models/net.py` became `models/cabin.py` (CABIN), `models/baselines.py` and
+  `models/layers.py`, and `embed.py` became `models/jepa.py`. Retraining every neural model on
+  W3, seed 1, with the reorganised code reproduces the confirmatory training histories, probes
+  and metrics exactly. Paths in the amendments below refer to the old layout.
 
 ## Hypotheses
 

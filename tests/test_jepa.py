@@ -3,7 +3,13 @@ import pytest
 import torch
 
 from cabin.data import ObservedWorld
-from cabin.embed import JepaConfig, basket_membership, learn_embedding, sigreg, training_returns
+from cabin.models.jepa import (
+    JepaConfig,
+    basket_membership,
+    learn_embedding,
+    sigreg,
+    training_returns,
+)
 
 FAST = JepaConfig(steps=60)
 
@@ -78,7 +84,7 @@ def test_concept_recovery_scores_a_perfect_and_a_random_embedding():
 
 
 def test_principal_components_keep_the_planted_factors(make_world):
-    from cabin.embed import principal_components
+    from cabin.models.jepa import principal_components
 
     z = principal_components(ObservedWorld.from_world(make_world("W3")))
     assert 1 <= z.shape[1] < 16

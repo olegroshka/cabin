@@ -17,9 +17,10 @@ import pandas as pd
 import torch
 
 from cabin.data import Featurizer, ObservedWorld
-from cabin.embed import JepaConfig, learn_embedding
 from cabin.graph import Graph, build_graph
-from cabin.models.net import BasketNet, Batch, NetConfig
+from cabin.models.cabin import CABIN, NetConfig
+from cabin.models.jepa import JepaConfig, learn_embedding
+from cabin.models.layers import Batch
 from cabin.plant.effects import basket_index
 
 
@@ -107,7 +108,7 @@ class NetPredictor:
         torch.manual_seed(self.train_cfg.seed)
         torch.use_deterministic_algorithms(True, warn_only=True)
         self.features = f = Featurizer(obs)
-        self.model = BasketNet(
+        self.model = CABIN(
             self.cfg, torch.tensor(f.bond), torch.tensor(f.market), f.n_line, self._relation(obs)
         ).to(self.train_cfg.device)
         return self
