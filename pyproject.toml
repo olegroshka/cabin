@@ -28,6 +28,11 @@ dev = [
     "pytest>=8",
     "ruff>=0.8",
 ]
+# Figures for the paper: `uv sync --extra cu128 --group paper`.
+paper = [
+    "matplotlib>=3.8",
+    "scikit-learn>=1.4",
+]
 
 [tool.uv]
 conflicts = [[{ extra = "cpu" }, { extra = "cu128" }]]

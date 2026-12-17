@@ -1,0 +1,90 @@
+% CABIN architecture: (a) the cost model, (b) the label-free JEPA bond embedding.
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\footnotesize,
+  >={Stealth[length=3.6pt, width=3pt]},
+  box/.style={draw=ink!55, rounded corners=2pt, align=center, inner sep=2.5pt,
+              minimum height=6.5mm, line width=0.45pt},
+  input/.style={box, fill=black!4, minimum width=26mm},
+  learn/.style={box, fill=cabinblue!9, draw=cabinblue!75},
+  result/.style={box, fill=white, draw=ink!80, line width=0.6pt},
+  sum/.style={circle, draw=ink!60, inner sep=0pt, minimum size=4mm, line width=0.45pt},
+  arr/.style={->, draw=ink!70, line width=0.5pt},
+  lab/.style={font=\scriptsize, text=ink!80, inner sep=1.5pt},
+  panel/.style={font=\small\bfseries, anchor=west},
+]
+% ------------------------------------------------------------------ (a) cost model
+\node[panel] at (-0.1, 1.55) {(a)\;\normalfont CABIN cost model};
+
+\node[input, minimum width=24mm] (attr) at (1.2, 0)    {bond attributes $a_i$};
+\node[input, minimum width=24mm] (emb)  at (1.2, -1.0) {JEPA embedding $e_i$};
+\node[input, minimum width=24mm] (line) at (1.2, -2.4) {side $s_i$, size of line};
+\node[input, minimum width=24mm] (mkt)  at (1.2, -3.6) {market series $m_t$};
+
+\node[learn, minimum width=12mm] (fa) at (3.4, 0)    {MLP};
+\node[learn, minimum width=12mm] (fe) at (3.4, -1.0) {MLP,\\[-1pt] dropout};
+\node[sum] (plus) at (4.6, -0.5) {$+$};
+\node[learn, minimum width=11mm] (fx) at (4.6, -2.4) {MLP};
+\node[learn, minimum width=11mm] (fm) at (4.6, -3.6) {MLP};
+
+\node[learn, minimum width=34mm, minimum height=11mm] (share) at (7.4, -0.5)
+  {\textbf{similarity shares}\\[2pt]
+   $\mathrm{share}_h(i)$,\; $\mathrm{net}_h(i)$,\; $h = 1..H$};
+\node[lab, align=center] (rest) at (7.4, 0.85)
+  {rest of the basket: $z_j,\ w_j,\ s_j$ for $j \in P,\ j \neq i$};
+\node[lab, align=center, text=ink!70] at (7.4, -1.45)
+  {$k_h(i,j) = \sigma\big(\langle Q_h z_i, K_h z_j\rangle / \sqrt{d}\big)$};
+
+\node[learn, minimum width=11mm] (fg) at (10.2, -0.5) {MLP};
+\node[learn, minimum width=11mm] (film) at (11.85, -0.5) {FiLM};
+\node[learn, minimum width=11mm] (fb) at (11.05, -3.0) {MLP};
+\node[result, minimum width=30mm, minimum height=9mm] (out) at (14.6, -1.75)
+  {$\hat c_i = b_i + \mathbb{1}[\,|P| > 1\,]\; g_i$};
+
+\draw[arr] (attr) -- (fa);
+\draw[arr] (emb) -- (fe);
+\draw[arr] (fa.east) -- (plus);
+\draw[arr] (fe.east) -- (plus);
+\draw[arr] (plus) -- node[lab, above] {$z_i$} (share);
+\draw[arr] (plus) -- node[lab, right] {$z_i$} (fx);
+\draw[arr] (line) -- (fx);
+\draw[arr] (mkt) -- (fm);
+\draw[arr] (rest) -- (share);
+\draw[arr] (share) -- (fg);
+\draw[arr] (fx.east) -- node[lab, above, pos=0.55] {$x_i$} (10.2, -2.4) -- (fg.south);
+\draw[arr] (10.2, -2.4) |- (fb.west);
+\draw[arr] (fg) -- node[lab, above] {$h_i$} (film);
+\draw[arr] (fm.east) -- node[lab, below, pos=0.45] {$c_t$} (11.85, -3.6) -- (film.south);
+\draw[arr] (11.05, -3.6) -- (fb.south);
+\draw[arr] (film.east) -| node[lab, above, pos=0.25] {$g_i$} (out.north);
+\draw[arr] (fb.east) -| node[lab, below, pos=0.25] {$b_i$} (out.south);
+\node[lab, align=center, text=ink!70] at (11.85, 0.2) {$(1+\gamma_t)\odot h_i + \beta_t$};
+
+% ------------------------------------------------------------------ (b) JEPA embedding
+\begin{scope}[yshift=-5.7cm]
+\node[panel] at (-0.1, 1.05) {(b)\;\normalfont Label-free bond embedding (JEPA)};
+
+\node[input, minimum width=30mm, minimum height=12mm] (ev) at (1.55, 0)
+  {record of bond $i$:\\ co-trading over baskets,\\ returns over days};
+\node[input, minimum width=22mm] (va) at (5.0, 0.55)  {half $A$: $v_i^A$};
+\node[input, minimum width=22mm] (vb) at (5.0, -0.55) {half $B$: $v_i^B$};
+\node[learn, minimum width=17mm] (ea) at (7.65, 0.55)  {encoder $f$};
+\node[learn, minimum width=17mm] (eb) at (7.65, -0.55) {encoder $f$};
+\node[learn, minimum width=17mm] (pr) at (10.0, 0.55) {predictor $p$};
+\node[result, minimum width=40mm, minimum height=12mm] (loss) at (14.0, 0)
+  {$\big\| p\big(f(v_i^A)\big) - f(v_i^B) \big\|^2$\\[2pt]
+   $+\;\lambda\,\mathrm{SIGReg}\big(\{f(v_i)\}\big)$};
+
+\draw[arr] (ev.east) -- ++(0.35, 0) |- (va);
+\draw[arr] (ev.east) -- ++(0.35, 0) |- (vb);
+\draw[arr] (va) -- (ea);
+\draw[arr] (vb) -- (eb);
+\draw[arr] (ea) -- (pr);
+\draw[arr] (pr.east) -- ++(0.7, 0) |- ([yshift=2.5mm]loss.west);
+\draw[arr] (eb.east) -- ++(3.05, 0) |- ([yshift=-2.5mm]loss.west);
+\draw[ink!45, line width=0.45pt, dash pattern=on 2pt off 1.5pt] (ea) -- node[lab, right] {shared} (eb);
+\node[lab, align=left, anchor=north west, text=ink!70, text width=11cm] at (3.85, -1.05)
+  {complementary random halves of the baskets and of the days, redrawn at every step;
+   after training, $e_i = f(v_i)$ on the whole record};
+\end{scope}
+\end{tikzpicture}

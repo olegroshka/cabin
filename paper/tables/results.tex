@@ -1,0 +1,34 @@
+\begin{tabular}{lcccccc}
+\toprule
+& W0 & W1 & W2 & W3 & W4 & W5 \\
+\midrule
+\multicolumn{7}{l}{\emph{Within-basket correlation of estimated and planted effects}}\\
+Planted cost &  & 1.000\,{\scriptsize(0.000)} & 1.000\,{\scriptsize(0.000)} & 1.000\,{\scriptsize(0.000)} & 1.000\,{\scriptsize(0.000)} & 1.000\,{\scriptsize(0.000)} \\
+Linear, hand-built &  & 1.000\,{\scriptsize(0.000)} & 0.840\,{\scriptsize(0.006)} & 0.735\,{\scriptsize(0.006)} & 0.792\,{\scriptsize(0.006)} & 0.697\,{\scriptsize(0.009)} \\
+Boosted trees, hand-built &  & 0.965\,{\scriptsize(0.002)} & 0.936\,{\scriptsize(0.004)} & 0.804\,{\scriptsize(0.007)} & 0.935\,{\scriptsize(0.007)} & 0.795\,{\scriptsize(0.009)} \\
+MLP, no basket &  & 0.263\,{\scriptsize(0.028)} & 0.336\,{\scriptsize(0.026)} & 0.257\,{\scriptsize(0.031)} & 0.307\,{\scriptsize(0.055)} & 0.256\,{\scriptsize(0.025)} \\
+Deep Sets &  & 0.634\,{\scriptsize(0.058)} & 0.582\,{\scriptsize(0.068)} & 0.551\,{\scriptsize(0.071)} & 0.566\,{\scriptsize(0.061)} & 0.526\,{\scriptsize(0.044)} \\
+Set Transformer &  & 0.718\,{\scriptsize(0.100)} & 0.765\,{\scriptsize(0.012)} & 0.586\,{\scriptsize(0.020)} & 0.749\,{\scriptsize(0.033)} & 0.526\,{\scriptsize(0.097)} \\
+CABIN, no relations &  & 0.952\,{\scriptsize(0.012)} & 0.911\,{\scriptsize(0.006)} & 0.772\,{\scriptsize(0.009)} & 0.902\,{\scriptsize(0.024)} & 0.750\,{\scriptsize(0.016)} \\
+CABIN, message passing &  & 0.906\,{\scriptsize(0.023)} & 0.903\,{\scriptsize(0.016)} & 0.787\,{\scriptsize(0.027)} & 0.884\,{\scriptsize(0.026)} & 0.802\,{\scriptsize(0.018)} \\
+CABIN, JEPA relations &  & 0.929\,{\scriptsize(0.010)} & 0.904\,{\scriptsize(0.010)} & 0.840\,{\scriptsize(0.011)} & 0.888\,{\scriptsize(0.032)} & 0.825\,{\scriptsize(0.028)} \\
+CABIN, JEPA + FiLM &  & 0.922\,{\scriptsize(0.007)} & 0.905\,{\scriptsize(0.009)} & 0.831\,{\scriptsize(0.023)} & 0.911\,{\scriptsize(0.013)} & 0.852\,{\scriptsize(0.009)} \\
+CABIN, JEPA from baskets &  & -- & -- & 0.789\,{\scriptsize(0.020)} & -- & -- \\
+CABIN, JEPA from prices &  & -- & -- & 0.806\,{\scriptsize(0.011)} & -- & -- \\
+\midrule
+\multicolumn{7}{l}{\emph{RMSE on basket lines (bps); the noise floor is 4.0}}\\
+Planted cost & 4.02\,{\scriptsize(0.03)} & 4.02\,{\scriptsize(0.03)} & 4.02\,{\scriptsize(0.03)} & 4.02\,{\scriptsize(0.03)} & 4.02\,{\scriptsize(0.03)} & 4.02\,{\scriptsize(0.03)} \\
+Linear & 4.03\,{\scriptsize(0.03)} & 5.65\,{\scriptsize(0.10)} & 6.67\,{\scriptsize(0.22)} & 7.71\,{\scriptsize(0.18)} & 8.13\,{\scriptsize(0.59)} & 10.06\,{\scriptsize(0.66)} \\
+Linear, hand-built & 4.03\,{\scriptsize(0.03)} & 4.03\,{\scriptsize(0.03)} & 4.61\,{\scriptsize(0.04)} & 5.46\,{\scriptsize(0.12)} & 5.51\,{\scriptsize(0.25)} & 7.61\,{\scriptsize(0.45)} \\
+Boosted trees, hand-built & 4.04\,{\scriptsize(0.02)} & 4.08\,{\scriptsize(0.02)} & 4.19\,{\scriptsize(0.03)} & 5.12\,{\scriptsize(0.09)} & 4.42\,{\scriptsize(0.06)} & 6.32\,{\scriptsize(0.18)} \\
+MLP, no basket & 4.04\,{\scriptsize(0.02)} & 5.48\,{\scriptsize(0.06)} & 6.63\,{\scriptsize(0.14)} & 7.53\,{\scriptsize(0.14)} & 8.09\,{\scriptsize(0.60)} & 9.89\,{\scriptsize(0.54)} \\
+Deep Sets & 4.04\,{\scriptsize(0.02)} & 4.67\,{\scriptsize(0.13)} & 5.40\,{\scriptsize(0.29)} & 6.16\,{\scriptsize(0.17)} & 6.60\,{\scriptsize(0.71)} & 8.50\,{\scriptsize(1.52)} \\
+Set Transformer & 4.05\,{\scriptsize(0.02)} & 4.48\,{\scriptsize(0.14)} & 4.74\,{\scriptsize(0.08)} & 6.03\,{\scriptsize(0.25)} & 5.67\,{\scriptsize(0.89)} & 7.94\,{\scriptsize(0.38)} \\
+CABIN, no relations & 4.05\,{\scriptsize(0.02)} & 4.13\,{\scriptsize(0.05)} & 4.29\,{\scriptsize(0.02)} & 5.23\,{\scriptsize(0.12)} & 4.65\,{\scriptsize(0.18)} & 6.81\,{\scriptsize(0.29)} \\
+CABIN, message passing & 4.05\,{\scriptsize(0.02)} & 4.19\,{\scriptsize(0.05)} & 4.31\,{\scriptsize(0.04)} & 4.95\,{\scriptsize(0.16)} & 4.79\,{\scriptsize(0.38)} & 5.68\,{\scriptsize(0.44)} \\
+CABIN, JEPA relations & 4.04\,{\scriptsize(0.02)} & 4.16\,{\scriptsize(0.03)} & 4.30\,{\scriptsize(0.02)} & 4.68\,{\scriptsize(0.10)} & 4.72\,{\scriptsize(0.28)} & 5.52\,{\scriptsize(0.70)} \\
+CABIN, JEPA + FiLM & 4.05\,{\scriptsize(0.01)} & 4.19\,{\scriptsize(0.05)} & 4.29\,{\scriptsize(0.03)} & 4.72\,{\scriptsize(0.12)} & 4.62\,{\scriptsize(0.25)} & 5.35\,{\scriptsize(0.45)} \\
+CABIN, JEPA from baskets & -- & -- & -- & 5.00\,{\scriptsize(0.16)} & -- & -- \\
+CABIN, JEPA from prices & -- & -- & -- & 4.81\,{\scriptsize(0.09)} & -- & -- \\
+\bottomrule
+\end{tabular}

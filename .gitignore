@@ -10,3 +10,17 @@ build/
 # generated worlds and experiment outputs
 data/
 runs/
+
+# editor
+.idea/
+
+# LaTeX build output
+paper/main.pdf
+paper/build.log
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
