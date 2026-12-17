@@ -18,6 +18,8 @@ any model was trained on a full-size world.
   `within` is the within-basket correlation of estimated and planted effects on held-out
   test baskets; `twin` is the correlation of estimated and true cost changes under the twin
   swap; `amplification` is the estimated stress/calm effect ratio (truth: 2.0).
+* `cabin verdicts runs` checks every condition below, with the amendments applied, on the
+  confirmatory outputs (`src/cabin/verdicts.py`).
 
 ## Hypotheses
 

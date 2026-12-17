@@ -13,6 +13,7 @@ os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 from cabin.experiment import embeddings, grid, run, summarize
 from cabin.models import MODELS
 from cabin.plant.worlds import WORLDS
+from cabin.verdicts import SEEDS, to_markdown, verdicts
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -41,6 +42,11 @@ def main(argv: list[str] | None = None) -> int:
     show = commands.add_parser("summary", help="print the results table of an output directory")
     show.add_argument("out", type=Path)
 
+    judge = commands.add_parser("verdicts", help="check the pre-registered hypotheses")
+    judge.add_argument("runs", type=Path, help="directory holding the study's outputs")
+    judge.add_argument("--name", default="main", help="output name used by the study")
+    judge.add_argument("--seeds", nargs="+", type=int, default=list(SEEDS))
+
     args = parser.parse_args(argv)
     kwargs = {}
     if args.command in ("run", "grid", "embeddings"):
@@ -61,6 +67,8 @@ def main(argv: list[str] | None = None) -> int:
                     f"{args.world} s{seed} {name:22s} purity {r['purity']:.3f} "
                     f"(chance {r['chance']:.3f}) linear {r['linear']:.3f} dim {r['dim']}\n"
                 )
+    elif args.command == "verdicts":
+        sys.stdout.write(to_markdown(verdicts(args.runs, args.name, tuple(args.seeds))))
     else:
         sys.stdout.write(summarize(args.out))
     return 0

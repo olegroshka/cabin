@@ -33,6 +33,26 @@ trades = observed(world.trades)  # what a model may see
 probe = twin_swap(world)  # counterfactual baskets with exact truth
 ```
 
+## Reproduce the study
+
+Settings were fixed on development seeds (0, 100, 101); the study runs world seeds 1-5.
+On one RTX 3090 it takes about two and a half hours.
+
+```bash
+M="oracle ridge ridge_hand gbm_hand mlp deepsets settransformer cabin_i cabin_ij cabin cabin_ig"
+V="cabin_i cabin_ij cabin_ij_baskets cabin_ij_days"
+S="--seeds 1 2 3 4 5"
+uv run cabin grid $S --models $M --out runs/main
+uv run cabin grid --worlds W3 $S --models cabin_ij_baskets cabin_ij_days --out runs/main
+uv run cabin grid --worlds W3 $S --models $V --set market.comove_beta=0 --out runs/main_cotrade_only
+uv run cabin grid --worlds W3 $S --models $V --set flow.theme_cluster=0 --out runs/main_comove_only
+uv run cabin embeddings W3 $S --out runs/main_emb
+uv run cabin embeddings W3 $S --set market.comove_beta=0 --out runs/main_emb_cotrade_only
+uv run cabin embeddings W3 $S --set flow.theme_cluster=0 --out runs/main_emb_comove_only
+uv run cabin summary runs/main       # every model on every world, mean +/- sd over seeds
+uv run cabin verdicts runs           # the hypotheses in HYPOTHESES.md, condition by condition
+```
+
 ## The world ladder
 
 Each world adds one ingredient. For a given seed all worlds share the same bonds, market
@@ -103,7 +123,7 @@ src/cabin/plant/   PLANT: config, worlds, universe, market, flow, effects, cost,
                    relations, features, probes, metrics, card, cli
 src/cabin/         data (observed world, features), embed (JEPA bond embeddings),
                    graph (relation graphs), models/ (net, fit, tabular), evaluate,
-                   experiment, cli
+                   experiment, verdicts (hypothesis checks), cli
 tests/             invariants of the simulator, probes, relations, metrics and models
 ```
 
